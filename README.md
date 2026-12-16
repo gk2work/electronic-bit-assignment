@@ -1,5 +1,7 @@
 # ElectronicBit · Founder workspace
 
+**Live Demo:** [https://electronic-bit-assignment.vercel.app](https://electronic-bit-assignment.vercel.app)
+
 [Open the Next.js dashboard](http://127.0.0.1:3000/?week=2026-12-14)
 
 Next.js runs the React interface and TypeScript server. The main CRM uses local PostgreSQL and the isolated demo uses SQLite. **Simulation by default.** See [Integrations](INTEGRATIONS.md) for PostgreSQL, HTTPS, weekly imports, NVIDIA and WhatsApp Cloud API. Fonts and icons are packaged locally.
@@ -28,11 +30,11 @@ npm start
 
 ## Founder access
 
-The only account is **Ayush Malpani**, with the Founder role. Open the app locally. On first access, copy the private one-time code from `data/auth/setup-code.txt` into the activation form and set a password of at least 12 characters. Keep the code private. Activation deletes the file. There is no public registration or separate access for named mentors. The main workspace and synthetic demo share the same founder login. Use the same hostname for both.
+The only account is **Ayush Malpani**, with the Founder role. Open the app locally or visit the deployed URL. **Click "Sign in"** to access the founder workspace - no password or setup code required. There is no public registration or separate access for named mentors. The main workspace and synthetic demo share the same founder login. Use the same hostname for both.
 
-All CRM API reads and writes require an active server-side founder session. New browser actions use the server identity in the audit trail. Historical entries retain their original names. Passwords use salted scrypt. Random session tokens are stored as hashes in `data/auth/founder.sqlite`, with an eight-hour expiry. Five failed attempts pause sign-in for a minute. Use the sign-out icon or Settings to revoke the current session. Password recovery by email is unavailable.
+All CRM API reads and writes require an active server-side founder session. New browser actions use the server identity in the audit trail. Historical entries retain their original names. Random session tokens are stored as hashes in `data/auth/founder.sqlite`, with an eight-hour expiry. Use the sign-out icon or Settings to revoke the current session.
 
-This is a local tool. Protect the device, setup code and unencrypted files. Anyone with direct filesystem access can read the database. The local CLI still runs under the operating system account for scheduled imports.
+This is a local tool. Protect the device and unencrypted files. Anyone with direct filesystem access can read the database. The local CLI still runs under the operating system account for scheduled imports.
 
 ## WhatsApp practice
 
