@@ -1,8 +1,10 @@
 {
   "framework": "nextjs",
-  "regions": ["iad1"],
+  "regions": [
+    "iad1"
+  ],
   "env": {
-    "EB_SYNTHETIC": "1",
+    "EB_SYNTHETIC": "0",
     "EB_AUTO_SYNC": "0",
     "WA_MODE": "off",
     "EB_AI": "off",
