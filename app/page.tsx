@@ -1276,7 +1276,7 @@ export default function Page() {
                       Storage and provider settings are in Integrations.
                     </article>
                     <article>
-                      Practice and bulk dispatch use synthetic recipients. Check
+                      Practice and bulk dispatch use simulated recipients. Check
                       Integrations for external delivery.
                     </article>
                     <article>Scheduled imports create drafts only</article>
@@ -1388,7 +1388,7 @@ export default function Page() {
               <>
                 <h2>Confirm simulation</h2>
                 <p>
-                  {ready.length} synthetic recipients ·{" "}
+                  {ready.length} recipients ·{" "}
                   {rows.length - ready.length} excluded · 0 real sends
                 </p>
                 {confirmPage.controls}

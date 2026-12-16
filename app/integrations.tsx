@@ -211,7 +211,7 @@ export function Integrations({
             {status.wa.mode === "off" ? (
               <p>
                 {demo
-                  ? "External connections are disabled in the synthetic demo."
+                  ? "External connections are currently disabled."
                   : "Live sending is disabled. " +
                     (status.wa.missing.length
                       ? "Missing settings · " + status.wa.missing.join(", ")
