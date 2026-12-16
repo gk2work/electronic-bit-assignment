@@ -45,3 +45,11 @@ This configuration is for a local or private single-instance deployment. The app
 - `npm test` runs application tests with isolated SQLite and mocked providers.
 - `npm run test:postgres` uses a temporary Docker PostgreSQL instance for the CRM, provider, conversation and 1,000-student suites. It removes the test instance on exit.
 - `npm audit --omit=dev`, `npx tsc --noEmit` and `npm run build` check dependencies, types and the production bundle.
+
+## Vercel assignment demo
+
+The [hosted workspace](https://electronic-bit-assignment.vercel.app/?week=2026-12-14) is a separate synthetic rehearsal. Its founder account, student data and sessions are separate from local installations. Live WhatsApp, external AI and scheduled imports are disabled. Use only synthetic information. Never upload real student data to this instance.
+
+Vercel production uses a private Blob store containing two provisioned SQLite snapshots, founder.sqlite and demo.sqlite. The former contains the hosted password verifier and session records. The latter contains the generated student cohort. Requests use temporary files and check the stored version before persisting writes. A conflicting save requires refreshing the page and repeating the change. This architecture is for single-founder demos with modest write traffic. It copies the snapshot per request. Use a managed transactional database and a dedicated identity service for a production rollout.
+
+Use the linked Vercel project and production Blob credentials for new releases. Deploy from a clean checkout with the Vercel CLI. Preview deployments without production storage cannot log in. The project requires the EB_SYNTHETIC flag and the configured HTTPS host. Keep the founder password, provisioning files and Blob credentials outside Git and deployment uploads.

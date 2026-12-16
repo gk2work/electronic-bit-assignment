@@ -1,3 +1,4 @@
+import { withStorage } from "../../../lib/hosted";
 import { classify } from "../../../lib/nemotron";
 import { allowed, founder } from "../../../lib/auth";
 import { NextRequest } from "next/server";
@@ -34,7 +35,7 @@ function fail(e: unknown) {
     400,
   );
 }
-export async function GET(req: NextRequest) {
+async function handleGET(req: NextRequest) {
   if (!allowed(req)) return json({ error: "Local workspace only." }, 403);
   if (founder(req)?.role !== "Founder")
     return json({ error: "Sign in required." }, 401);
@@ -54,7 +55,7 @@ export async function GET(req: NextRequest) {
     return fail(e);
   }
 }
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   if (!allowed(req) || !req.headers.get("origin"))
     return json({ error: "Refresh your local workspace." }, 403);
   try {
@@ -143,3 +144,7 @@ export async function POST(req: NextRequest) {
     return fail(e);
   }
 }
+
+export const GET = withStorage(handleGET, "workspace");
+
+export const POST = withStorage(handlePOST, "workspace");

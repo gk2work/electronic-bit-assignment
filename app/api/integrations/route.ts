@@ -1,3 +1,4 @@
+import { withStorage } from "../../../lib/hosted";
 import { storage } from "../../../lib/database";
 import { shift } from "../../../lib/types";
 import type { NextRequest } from "next/server";
@@ -22,7 +23,7 @@ const json = (body: unknown, status = 200) =>
     status,
     headers: { "Cache-Control": "private, no-store" },
   });
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   if (!allowed(req)) return json({ error: "Local access only." }, 403);
   const user = founder(req);
   if (user?.role !== "Founder")
@@ -128,3 +129,5 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export const POST = withStorage(handlePOST, "integrations");

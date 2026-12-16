@@ -1,0 +1,11 @@
+.env*
+data/
+assessment/
+*.sqlite*
+*.xlsx
+*.docx
+*.pdf
+*.log
+*.db*
+ElectronicBit_Build_Prompt.md
+.pgtest.*/

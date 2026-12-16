@@ -19,7 +19,7 @@ async function session(body?: object) {
     cache: "no-store",
   });
   const data = await response.json();
-  if (!response.ok) throw Error(data.error || "Open this app on localhost.");
+  if (!response.ok) throw Error(data.error || "Please reopen the workspace.");
   return data;
 }
 export function FounderGate({ children }: { children: ReactNode }) {
@@ -151,7 +151,7 @@ export function FounderGate({ children }: { children: ReactNode }) {
               </button>
             </form>
             <small>
-              <LockKeyhole /> Private local workspace · Founder access
+              <LockKeyhole /> Private workspace · Founder access
             </small>
           </>
         )}

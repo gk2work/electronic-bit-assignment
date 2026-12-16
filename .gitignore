@@ -20,3 +20,4 @@ next-env.d.ts
 /ElectronicBit_Build_Prompt.md
 /AGENTS.md
 .pgtest.*/
+.vercel

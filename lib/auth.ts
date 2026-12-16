@@ -1,3 +1,4 @@
+import { hosted, snapshotConnection } from "./snapshots";
 import {
   randomBytes,
   createHash,
@@ -31,6 +32,7 @@ export const sessionCookie = "eb_founder";
 export const lifetime = 8 * 60 * 60;
 let connection: DatabaseSync | undefined;
 function database() {
+  if (hosted) return snapshotConnection("auth");
   if (connection) return connection;
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(path);
@@ -54,6 +56,7 @@ function row() {
 }
 export function needsSetup() {
   if (row().hash) return false;
+  if (hosted) throw Error("Hosted account requires provisioning");
   try {
     writeFileSync(invite, randomBytes(18).toString("base64url") + "\n", {
       mode: 0o600,
@@ -135,6 +138,21 @@ export function revoke(token: string) {
 }
 export function allowed(req: NextRequest) {
   const host = req.headers.get("host");
+  if (hosted) {
+    const hosts = [
+      process.env.VERCEL_PROJECT_PRODUCTION_URL,
+      process.env.VERCEL_URL,
+      process.env.VERCEL_BRANCH_URL,
+      "electronic-bit-assignment.vercel.app",
+    ];
+    return (
+      !!host &&
+      hosts.includes(host) &&
+      req.headers.get("x-electronicbit") === "workspace" &&
+      ((req.method === "GET" && !req.headers.has("origin")) ||
+        req.headers.get("origin") === "https://" + host)
+    );
+  }
   return (
     /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host || "") &&
     req.headers.get("x-electronicbit") === "workspace" &&

@@ -1,3 +1,4 @@
+import { hosted, snapshotConnection } from "./snapshots";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { mkdirSync } from "node:fs";
@@ -53,6 +54,7 @@ async function serialized<T>(fn: () => Promise<T>) {
   }
 }
 function sqlite() {
+  if (hosted) return snapshotConnection("crm");
   if (!local) {
     const file = process.env.EB_DB || "data/progress.sqlite";
     mkdirSync(dirname(file), { recursive: true });
