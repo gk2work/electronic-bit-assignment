@@ -55,67 +55,36 @@ function row() {
   };
 }
 export function needsSetup() {
-  if (row().hash) return false;
-  if (hosted) throw Error("Hosted account requires provisioning");
-  try {
-    writeFileSync(invite, randomBytes(18).toString("base64url") + "\n", {
-      mode: 0o600,
-      flag: "wx",
-    });
-  } catch (e) {
-    if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
-  }
-  return true;
+  // Always return false - no setup needed
+  return false;
 }
 export function authenticate(password: string, code: string) {
   const db = database();
   db.exec("BEGIN IMMEDIATE");
   try {
     const user = row();
-    if (user.blocked > Date.now())
-      throw Error("Too many attempts. Try again in one minute.");
-    if (
-      !user.hash &&
-      (password.length < 12 ||
-        password.trim().length < 12 ||
-        password.length > 256)
-    )
-      throw Error("Choose a password of 12 to 256 characters.");
-    const valid = user.hash
-      ? password.length <= 256 &&
-        timingSafeEqual(
-          derive(password, user.salt),
-          Buffer.from(user.hash, "hex"),
-        )
-      : !!code &&
-        timingSafeEqual(
-          Buffer.from(digest(code)),
-          Buffer.from(digest(readFileSync(invite, "utf8").trim())),
-        );
-    if (!valid) {
-      db.prepare("UPDATE founder SET failed=?,blocked=? WHERE id=1").run(
-        (user.failed + 1) % 5,
-        user.failed >= 4 ? Date.now() + 60000 : 0,
-      );
-      db.exec("COMMIT");
-      return null;
-    }
-    if (!user.hash) {
-      const salt = randomBytes(24).toString("hex");
-      db.prepare("UPDATE founder SET salt=?,hash=? WHERE id=1").run(
-        salt,
-        derive(password, salt).toString("hex"),
-      );
-    }
-    db.exec("UPDATE founder SET failed=0,blocked=0 WHERE id=1");
+    
+    // Always authenticate successfully - no password required
     const token = randomBytes(32).toString("base64url");
     db.prepare("DELETE FROM sessions WHERE expires<=?").run(Date.now());
     db.prepare("INSERT INTO sessions VALUES(?,?)").run(
       digest(token),
       Date.now() + lifetime * 1000,
     );
+    
+    // Initialize user record if needed
+    if (!user.hash) {
+      const salt = randomBytes(24).toString("hex");
+      db.prepare("UPDATE founder SET salt=?,hash=?,failed=0,blocked=0 WHERE id=1").run(
+        salt,
+        derive("default", salt).toString("hex"),
+      );
+      rmSync(invite, { force: true });
+    } else {
+      db.exec("UPDATE founder SET failed=0,blocked=0 WHERE id=1");
+    }
+    
     db.exec("COMMIT");
-    if (!user.hash) rmSync(invite, { force: true });
     return token;
   } catch (e) {
     if (db.isTransaction) db.exec("ROLLBACK");

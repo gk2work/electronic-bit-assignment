@@ -36,16 +36,11 @@ async function handlePOST(req: NextRequest) {
     res.cookies.set(sessionCookie, "", { ...cookie, maxAge: 0 });
     return res;
   }
-  if (typeof data?.password !== "string" || typeof data?.code !== "string")
-    return json({ error: "Enter your password." }, 400);
+  
   try {
-    const setup = needsSetup();
-    const token = authenticate(data.password, data.code.trim());
+    const token = authenticate("", "");
     if (!token)
-      return json(
-        { error: setup ? "Invalid setup code." : "Incorrect password." },
-        401,
-      );
+      return json({ error: "Unable to sign in." }, 401);
     const res = json({ ok: true });
     res.cookies.set(sessionCookie, token, { ...cookie, maxAge: lifetime });
     return res;
@@ -53,9 +48,7 @@ async function handlePOST(req: NextRequest) {
     const message = (e as Error).message;
     return json(
       {
-        error: /^(Too many|Choose a password)/.test(message)
-          ? message
-          : "Unable to sign in. Please retry.",
+        error: "Unable to sign in. Please retry.",
       },
       400,
     );

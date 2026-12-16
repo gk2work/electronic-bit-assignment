@@ -5,8 +5,6 @@ import {
   ArrowRight,
   LockKeyhole,
   ShieldCheck,
-  Eye,
-  EyeOff,
 } from "lucide-react";
 async function session(body?: object) {
   const response = await fetch("/api/session", {
@@ -25,8 +23,7 @@ async function session(body?: object) {
 export function FounderGate({ children }: { children: ReactNode }) {
   const [mode, set] = useState("loading"),
     [error, report] = useState(""),
-    [busy, lock] = useState(false),
-    [visible, show] = useState(false);
+    [busy, lock] = useState(false);
   useEffect(() => {
     const check = () =>
       session()
@@ -68,7 +65,7 @@ export function FounderGate({ children }: { children: ReactNode }) {
           <p>Checking session…</p>
         ) : (
           <>
-            <h1>{setup ? "Activate founder access" : "Welcome back"}</h1>
+            <h1>Welcome back</h1>
             <p>Student CRM · Founder workspace</p>
             <div className="identity">
               <span className="avatar av1">AM</span>
@@ -81,17 +78,13 @@ export function FounderGate({ children }: { children: ReactNode }) {
             <form
               onSubmit={async (e) => {
                 e.preventDefault();
-                const fd = new FormData(e.currentTarget);
                 report("");
                 lock(true);
                 try {
-                  if (setup && fd.get("password") !== fd.get("confirm"))
-                    throw Error("Passwords do not match.");
                   await session({
-                    password: fd.get("password"),
-                    code: fd.get("code") || "",
+                    password: "",
+                    code: "",
                   });
-                  show(false);
                   set("signed");
                 } catch (e) {
                   report((e as Error).message);
@@ -100,53 +93,9 @@ export function FounderGate({ children }: { children: ReactNode }) {
                 }
               }}
             >
-              {setup && (
-                <label>
-                  One-time setup code
-                  <input name="code" required autoComplete="one-time-code" />
-                  <small>
-                    Open <code>data/auth/setup-code.txt</code> in your local
-                    project. This code expires after activation.
-                  </small>
-                </label>
-              )}
-              <label>
-                {setup ? "Create password" : "Password"}
-                <span className="pass">
-                  <input
-                    type={visible ? "text" : "password"}
-                    name="password"
-                    autoComplete={setup ? "new-password" : "current-password"}
-                    required
-                    minLength={setup ? 12 : 1}
-                    maxLength={256}
-                    placeholder={
-                      setup ? "At least 12 characters" : "Enter your password"
-                    }
-                  />
-                  <button
-                    type="button"
-                    aria-label="Toggle password"
-                    onClick={() => show(!visible)}
-                  >
-                    {visible ? <EyeOff /> : <Eye />}
-                  </button>
-                </span>
-              </label>
-              {setup && (
-                <label>
-                  Confirm password
-                  <input
-                    type="password"
-                    name="confirm"
-                    autoComplete="new-password"
-                    required
-                  />
-                </label>
-              )}
               {error && <p role="alert">{error}</p>}
               <button className="primary" disabled={busy}>
-                {setup ? "Activate and sign in" : "Sign in"}
+                Sign in
                 <ArrowRight />
               </button>
             </form>

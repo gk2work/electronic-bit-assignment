@@ -827,12 +827,6 @@ export default function Page() {
           )}
         </header>
         <div className="content">
-          {data?.synthetic && (
-            <div className="warning" style={{ marginBottom: 16 }}>
-              Synthetic demo · Separate database · Phone numbers intentionally
-              blank
-            </div>
-          )}
           <div className="title line">
             <div>
               <h1>{tab === 0 ? "Weekly overview" : nav[tab][0]}</h1>
