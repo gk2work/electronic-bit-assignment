@@ -1,0 +1,32 @@
+services:
+  crm-db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: electronicbit
+      POSTGRES_DB: crm
+      POSTGRES_PASSWORD: ${CRM_PASSWORD:?Supply a random hex CRM_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U electronicbit -d crm"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  crm:
+    build: .
+    depends_on:
+      crm-db:
+        condition: service_healthy
+    env_file:
+      - path: .env.container
+        required: false
+    environment:
+      EB_STORAGE: postgres
+      EB_CRM_URL: postgres://electronicbit:${CRM_PASSWORD}@crm-db:5432/crm
+    ports:
+      - "127.0.0.1:${CRM_PORT:-3300}:3000"
+    volumes:
+      - founder:/srv/crm/data
+volumes:
+  database:
+  founder:

@@ -1,0 +1,22 @@
+.env*
+!.env.example
+data/
+*.xlsx
+*.pdf
+*.db*
+*.sqlite*
+*.log
+.*cache/
+.DS_Store
+*.docx
+
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local assignment materials and rehearsal reports
+/assessment/
+/ElectronicBit_Build_Prompt.md
+/AGENTS.md
+.pgtest.*/

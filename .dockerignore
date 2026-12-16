@@ -1,0 +1,10 @@
+*
+!app/
+!app/**
+!lib/
+!lib/**
+lib/*.test.ts
+!package*.json
+!tsconfig.json
+!next.config.mjs
+!instrumentation.ts
